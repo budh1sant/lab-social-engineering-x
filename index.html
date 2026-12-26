@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta name="author" content="Budi Santosa, S.T." />
 <link rel="icon" href="data:," />
 <title>Lab Ancaman Digital &amp; Social Engineering — Kelas X SMK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +48,8 @@
   .hero h1{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:800;margin:16px 0 10px}
   .hero h1 .hl{color:#fca5a5}
   .hero .sub{color:#c9d6ee;font-size:clamp(1rem,2.4vw,1.13rem);max-width:34rem}
+  .hero .byline{margin-top:14px;color:#fff;font-weight:700;font-size:.98rem}
+  .hero .byline span{color:#93a7c9;font-weight:600}
   .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
   .hero-meta span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 14px;font-weight:700;font-size:.92rem}
   .hero-meta b{color:#7dd3fc}
@@ -266,6 +269,7 @@
       <span class="eyebrow"><span class="dot"></span> LAB MAYA KEAMANAN SIBER &middot; KELAS X SMK</span>
       <h1>Ancaman Digital &amp;<br><span class="hl">Social Engineering</span></h1>
       <p class="sub">Penipu zaman sekarang tidak membobol komputer — mereka membobol <b>manusianya</b>. Di lab ini kamu berlatih mengenali phishing, chat penipu, dan link palsu sebelum jadi korban beneran.</p>
+      <p class="byline">Disusun oleh Budi Santosa, S.T. <span>&middot; Guru Informatika SMK Negeri 12 Surabaya</span></p>
       <div class="hero-meta">
         <span><b>4</b> Misi Simulasi</span>
         <span><b>10</b> Soal Kuis</span>
@@ -510,7 +514,7 @@
     </div>
   </section>
 
-  <footer>Lab Maya Keamanan Siber — Ancaman Digital &amp; Social Engineering &middot; Informatika Kelas X SMK<br>Semua pesan, nomor, dan link dalam lab ini fiktif untuk tujuan pembelajaran.</footer>
+  <footer>Lab Maya Keamanan Siber — Ancaman Digital &amp; Social Engineering &middot; Informatika Kelas X SMK<br>Disusun oleh <b>Budi Santosa, S.T.</b> &middot; Guru Informatika SMK Negeri 12 Surabaya<br>Semua pesan, nomor, dan link dalam lab ini fiktif untuk tujuan pembelajaran.</footer>
 </main>
 
 <div class="toast" id="toast" role="status"></div>
@@ -988,6 +992,7 @@
     var t=totalXP(), pct=Math.round(t/XP_MAX*100);
     return "LAPORAN LAB MAYA KEAMANAN SIBER\n"
       +"Ancaman Digital & Social Engineering — Kelas X SMK\n"
+      +"Disusun oleh Budi Santosa, S.T. — Guru Informatika SMK Negeri 12 Surabaya\n"
       +"========================================\n"
       +"Nama   : "+nama+"\nKelas  : "+kelas+"\n"
       +"Tanggal: "+new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})+"\n\n"

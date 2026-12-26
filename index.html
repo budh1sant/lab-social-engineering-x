@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Lab Ancaman Digital &amp; Social Engineering — Kelas X SMK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#eef2f7; --surface:#ffffff; --surface2:#f4f7fb; --ink:#12233f; --muted:#5a6b84;
+    --navy:#0f2040; --navy2:#162e59; --cyan:#0891b2; --cyan-soft:#e0f2f7;
+    --red:#dc2626; --red-soft:#fdecec; --amber:#d97706; --amber-soft:#fdf0dc;
+    --green:#15803d; --green-soft:#e2f4e7; --line:#d8e1ee; --shadow:0 10px 30px rgba(15,32,64,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1120; --surface:#121e33; --surface2:#0e1930; --ink:#e8eef8; --muted:#9fb0c9;
+      --navy:#0d1b36; --navy2:#16294f; --cyan:#22b8d8; --cyan-soft:#10303f;
+      --red:#f87171; --red-soft:#3a1620; --amber:#fbbf24; --amber-soft:#38300f;
+      --green:#4ade80; --green-soft:#12301e; --line:#263757; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+  h1,h2,h3{line-height:1.18;margin:0}
+  p{margin:0}
+  button{font:inherit;cursor:pointer}
+  a{color:var(--cyan)}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 62%,#7f1d1d 135%);color:#fff;border-radius:0 0 28px 28px;overflow:hidden;position:relative}
+  .hero-inner{max-width:1120px;margin:0 auto;padding:34px 16px 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.04em}
+  .eyebrow .dot{width:9px;height:9px;border-radius:50%;background:#f87171;box-shadow:0 0 0 4px rgba(248,113,113,.25)}
+  .hero h1{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:800;margin:16px 0 10px}
+  .hero h1 .hl{color:#fca5a5}
+  .hero .sub{color:#c9d6ee;font-size:clamp(1rem,2.4vw,1.13rem);max-width:34rem}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .hero-meta span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 14px;font-weight:700;font-size:.92rem}
+  .hero-meta b{color:#7dd3fc}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;font-weight:800;font-size:1rem;text-decoration:none;transition:transform .15s ease,filter .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{filter:brightness(1.1)}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-cyan{background:var(--cyan);color:#fff}
+  .btn-soft{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+  /* phone mockup */
+  .phone{background:#0b1526;border:2px solid rgba(255,255,255,.22);border-radius:26px;padding:16px;box-shadow:0 24px 50px rgba(0,0,0,.4);position:relative;transform:rotate(1.5deg)}
+  .phone-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:14px}
+  .avatar{width:40px;height:40px;border-radius:50%;background:#475569;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+  .phone-head .who{font-weight:800;color:#fff;font-size:.98rem}
+  .phone-head .num{color:#94a3b8;font-size:.8rem}
+  .bubble{background:#1e293b;color:#e2e8f0;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:.94rem;margin-bottom:10px;max-width:94%}
+  .bubble .lnk{color:#7dd3fc;text-decoration:underline;word-break:break-all}
+  .bubble .urg{color:#fca5a5;font-weight:800}
+  .stamp{position:absolute;right:12px;bottom:64px;transform:rotate(-10deg);border:3px solid #f87171;color:#f87171;font-weight:800;letter-spacing:.12em;padding:4px 12px;border-radius:8px;font-size:1.05rem;background:rgba(11,21,38,.65)}
+  .phone-note{color:#94a3b8;font-size:.82rem;text-align:center;margin-top:6px}
+
+  /* ---------- XP bar + nav ---------- */
+  .xpbar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(15,32,64,.06)}
+  .xpbar-inner{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .level-badge{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+  .level-badge .shield{width:38px;height:38px;border-radius:12px;background:var(--navy);display:grid;place-items:center;flex:none}
+  .level-badge small{display:block;color:var(--muted);font-weight:600;font-size:.74rem}
+  .xp-track{flex:1;min-width:140px;height:14px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .xp-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:999px;transition:width .5s ease}
+  .xp-num{font-weight:800;white-space:nowrap}
+  .xp-num span{color:var(--muted);font-weight:600}
+  nav.tabs{max-width:1120px;margin:0 auto;padding:0 16px 10px;display:flex;gap:8px;flex-wrap:wrap}
+  nav.tabs button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.95rem;min-height:40px}
+  nav.tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  nav.tabs button .done{color:var(--green);font-weight:800}
+  nav.tabs button.active .done{color:#4ade80}
+
+  section.panel{display:none;padding-top:26px}
+  section.panel.active{display:block}
+  .sec-head{margin-bottom:18px}
+  .sec-head h2{font-size:clamp(1.45rem,3.6vw,2rem);font-weight:800}
+  .sec-head p{color:var(--muted);margin-top:6px;max-width:46rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:16px}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:820px){.grid-3{grid-template-columns:1fr 1fr}.hero-inner{grid-template-columns:1fr}.phone{max-width:380px}}
+  @media(max-width:560px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+  /* mission cards on home */
+  .mission-card{text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);color:var(--ink);display:flex;flex-direction:column;gap:8px}
+  .mission-card:hover{border-color:var(--cyan)}
+  .mission-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .mission-no{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;color:#fff;flex:none}
+  .m1{background:var(--red)} .m2{background:#9333ea} .m3{background:var(--cyan)} .m4{background:var(--amber)}
+  .mission-card h3{font-size:1.18rem;font-weight:800}
+  .mission-card p{color:var(--muted);font-size:.95rem}
+  .mission-status{font-size:.85rem;font-weight:800;color:var(--muted)}
+  .mission-status.done{color:var(--green)}
+  .pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.78rem;font-weight:800}
+  .pill-red{background:var(--red-soft);color:var(--red)}
+  .pill-amber{background:var(--amber-soft);color:var(--amber)}
+  .pill-green{background:var(--green-soft);color:var(--green)}
+  .pill-cyan{background:var(--cyan-soft);color:var(--cyan)}
+
+  .callout{border-radius:var(--radius);padding:18px 20px;border:1.5px solid var(--line);background:var(--surface)}
+  .callout.red{background:var(--red-soft);border-color:var(--red)}
+  .callout.amber{background:var(--amber-soft);border-color:var(--amber)}
+  .callout.green{background:var(--green-soft);border-color:var(--green)}
+  .callout h3{margin-bottom:6px;font-size:1.05rem}
+
+  /* materi */
+  .threat h3{font-size:1.08rem;font-weight:800;display:flex;align-items:center;gap:10px}
+  .threat .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+  .threat p{color:var(--muted);font-size:.94rem;margin-top:8px}
+  .threat .ex{margin-top:10px;background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem}
+  .threat .ex b{color:var(--red)}
+  .tactic{text-align:center;padding:18px 14px}
+  .tactic .big{font-size:1.5rem;font-weight:800}
+  .tactic p{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .stop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:820px){.stop-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.stop-grid{grid-template-columns:1fr}}
+  .stop-step{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px}
+  .stop-step .letter{font-size:2.4rem;font-weight:800;color:#fca5a5;line-height:1}
+  .stop-step h3{margin:8px 0 6px;font-size:1.05rem}
+  .stop-step p{color:#c9d6ee;font-size:.92rem}
+  ol.steps{margin:10px 0 0;padding-left:22px}
+  ol.steps li{margin-bottom:8px}
+  details.teacher{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px}
+  details.teacher summary{font-weight:800;cursor:pointer;padding:14px 0;font-size:1.02rem}
+  details.teacher .inner{padding-bottom:18px;color:var(--muted)}
+  details.teacher li{margin-bottom:6px}
+
+  /* simulasi */
+  .mission-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .mission-nav button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:11px 16px;font-weight:800;min-height:44px}
+  .mission-nav button.active{background:var(--red);border-color:var(--red);color:#fff}
+  .mission-pane{display:none}
+  .mission-pane.active{display:block}
+  .mission-intro{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .mission-intro h3{font-size:1.3rem;font-weight:800}
+  .mission-intro p{color:var(--muted);width:100%}
+
+  /* inbox */
+  .msg{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+  .msg-head{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
+  .msg-head .meta{flex:1;min-width:200px}
+  .msg-head .subj{font-weight:800;font-size:1.05rem}
+  .msg-head .from{color:var(--muted);font-size:.9rem}
+  .msg-body{font-size:1rem}
+  .msg-body p{margin-bottom:10px}
+  .flag-chip{display:inline;border:0;background:var(--amber-soft);color:inherit;border-bottom:2px dashed var(--amber);border-radius:6px;padding:2px 6px;font:inherit;font-weight:700;min-height:32px}
+  .flag-chip:hover{filter:brightness(.97)}
+  .flag-chip.found{background:var(--red-soft);border-bottom:2px solid var(--red);color:var(--red);cursor:default}
+  .flag-chip.safe-clicked{background:var(--green-soft);border-bottom:2px solid var(--green);color:var(--green);cursor:default}
+  .found-list{margin-top:14px;display:none;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .found-list.show{display:block}
+  .found-list h4{margin:0 0 8px;font-size:.95rem}
+  .found-list ul{margin:0;padding-left:20px}
+  .found-list li{margin-bottom:6px;font-size:.94rem}
+  .found-list li b{color:var(--red)}
+  .progress-line{font-weight:800;margin:4px 0 14px}
+  .progress-line span{color:var(--red)}
+
+  /* chat */
+  .chat-box{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;max-height:520px;overflow-y:auto}
+  .chat-row{display:flex;margin-bottom:12px}
+  .chat-row.me{justify-content:flex-end}
+  .chat-b{max-width:82%;padding:12px 15px;border-radius:16px;font-size:.98rem;box-shadow:0 2px 8px rgba(15,32,64,.07)}
+  .chat-row.them .chat-b{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .chat-row.me .chat-b{background:var(--cyan);color:#fff;border-bottom-right-radius:4px}
+  .chat-row.sys{justify-content:center}
+  .chat-row.sys .chat-b{max-width:94%;text-align:left;font-size:.93rem;border:1.5px solid}
+  .chat-row.sys.good .chat-b{background:var(--green-soft);border-color:var(--green)}
+  .chat-row.sys.bad .chat-b{background:var(--red-soft);border-color:var(--red)}
+  .chat-row.sys.mid .chat-b{background:var(--amber-soft);border-color:var(--amber)}
+  .chat-name{font-size:.76rem;font-weight:800;color:var(--muted);margin-bottom:3px}
+  .chat-row.me .chat-name{color:rgba(255,255,255,.85);text-align:right}
+  .choices{display:grid;gap:10px;margin-top:16px}
+  .choice{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;color:var(--ink);min-height:48px;width:100%}
+  .choice:hover{border-color:var(--cyan)}
+  .choice[disabled]{opacity:.55;cursor:default}
+  .choice.picked-good{border-color:var(--green);background:var(--green-soft)}
+  .choice.picked-bad{border-color:var(--red);background:var(--red-soft)}
+  .choice.picked-mid{border-color:var(--amber);background:var(--amber-soft)}
+
+  /* link game + classify */
+  .url-card{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px;text-align:center}
+  .url-card .lbl{color:#93a7c9;font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .url-big{font-family:"JetBrains Mono",monospace;font-size:clamp(1rem,3.4vw,1.45rem);font-weight:700;word-break:break-all;margin:12px 0 4px}
+  .url-big .dom{color:#7dd3fc}
+  .url-big .bad-dom{color:#fca5a5;text-decoration:underline wavy #f87171 2px;text-underline-offset:5px}
+  .scenario-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .scenario-card .quote{font-size:1.12rem;font-weight:700}
+  .vs-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .btn-safe{background:var(--green);color:#fff;padding:16px;font-size:1.05rem}
+  .btn-danger{background:var(--red);color:#fff;padding:16px;font-size:1.05rem}
+  .feedback{margin-top:16px;border-radius:14px;padding:16px 18px;border:1.5px solid;display:none;font-size:.98rem}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--green-soft);border-color:var(--green)}
+  .feedback.bad{background:var(--red-soft);border-color:var(--red)}
+  .feedback h4{margin:0 0 6px}
+  .round-line{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+  .dots{display:flex;gap:6px}
+  .dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
+  .dots i.on{background:var(--cyan)}
+  .dots i.ok{background:var(--green)}
+  .dots i.no{background:var(--red)}
+  .next-row{margin-top:16px;display:none}
+  .next-row.show{display:block}
+  .finish-box{text-align:center;padding:30px 20px}
+  .finish-box .score-big{font-size:2.6rem;font-weight:800}
+
+  /* quiz */
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .q h3{font-size:1.04rem;font-weight:800;margin-bottom:12px}
+  .q h3 .qno{color:var(--cyan)}
+  .q .opts{display:grid;gap:9px}
+  .q .explain{display:none;margin-top:12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.94rem}
+  .q .explain.show{display:block}
+
+  /* checklist + report */
+  .check-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .check-list li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .check-list .tick{width:28px;height:28px;border-radius:9px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:800;flex:none}
+  .check-list b{display:block}
+  .check-list span{color:var(--muted);font-size:.92rem}
+  label.f{display:block;font-weight:800;margin:16px 0 6px}
+  input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--surface);color:var(--ink)}
+  textarea{min-height:110px;resize:vertical}
+  .score-table{width:100%;border-collapse:collapse;margin-top:8px}
+  .score-table td,.score-table th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+  .score-table td:last-child,.score-table th:last-child{text-align:right;font-weight:800;white-space:nowrap}
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:14px;font-weight:800;opacity:0;pointer-events:none;transition:all .3s ease;z-index:60;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{margin-top:44px;color:var(--muted);font-size:.9rem;text-align:center}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media print{
+    .xpbar,.hero-cta,.btn-row,.mission-nav{display:none!important}
+    section.panel{display:block!important}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> LAB MAYA KEAMANAN SIBER &middot; KELAS X SMK</span>
+      <h1>Ancaman Digital &amp;<br><span class="hl">Social Engineering</span></h1>
+      <p class="sub">Penipu zaman sekarang tidak membobol komputer — mereka membobol <b>manusianya</b>. Di lab ini kamu berlatih mengenali phishing, chat penipu, dan link palsu sebelum jadi korban beneran.</p>
+      <div class="hero-meta">
+        <span><b>4</b> Misi Simulasi</span>
+        <span><b>10</b> Soal Kuis</span>
+        <span><b>&plusmn;45</b> Menit</span>
+        <span>Semua akun &amp; pesan <b>fiktif</b></span>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-red" data-goto="simulasi">Mulai Misi Simulasi</button>
+        <button class="btn btn-ghost" data-goto="materi">Pelajari Materi Dulu</button>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="phone-head">
+        <div class="avatar">?</div>
+        <div>
+          <div class="who">Admin Hadiah Resmi</div>
+          <div class="num">+62 812-xxxx-xxxx &middot; nomor tidak dikenal</div>
+        </div>
+      </div>
+      <div class="bubble">SELAMAT!! Nomor kamu terpilih menang <b>Rp10.000.000</b> 🎉</div>
+      <div class="bubble">Klaim sekarang di <span class="lnk">hadiah-resmi-gratis.click/klaim</span> lalu kirim kode OTP yang masuk ke SMS kamu.</div>
+      <div class="bubble"><span class="urg">BURUAN! Kesempatan hangus dalam 5 menit!!</span></div>
+      <div class="stamp">PENIPUAN</div>
+      <p class="phone-note">Pesan seperti ini yang akan kamu bedah di lab ini.</p>
+    </div>
+  </div>
+</header>
+
+<div class="xpbar">
+  <div class="xpbar-inner">
+    <div class="level-badge">
+      <span class="shield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="#7dd3fc"/><path d="M8.5 12l2.4 2.4L15.5 9.8" stroke="#0f2040" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><small>LEVEL KAMU</small><span id="levelName">Pemula Waspada</span></span>
+    </div>
+    <div class="xp-track" role="progressbar" aria-label="Kemajuan XP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpTrack"><div class="xp-fill" id="xpFill"></div></div>
+    <div class="xp-num"><span id="xpNow">0</span> <span>/ <span id="xpMax">0</span> XP</span></div>
+  </div>
+  <nav class="tabs" aria-label="Bagian lab">
+    <button data-tab="beranda" class="active">Beranda</button>
+    <button data-tab="materi">Materi</button>
+    <button data-tab="simulasi">Simulasi <span class="done" id="tabSimDone"></span></button>
+    <button data-tab="kuis">Kuis <span class="done" id="tabQuizDone"></span></button>
+    <button data-tab="laporan">Checklist &amp; Laporan</button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ BERANDA ============ -->
+  <section class="panel active" id="panel-beranda">
+    <div class="sec-head">
+      <h2>Kenapa manusia jadi target termudah?</h2>
+      <p>Sistem keamanan secanggih apa pun bisa runtuh kalau penggunanya panik, terburu-buru, atau tergiur hadiah. Itulah <b>social engineering</b>: manipulasi psikologis untuk membuat korban menyerahkan password, kode OTP, uang, atau akses — dengan sukarela. Lab ini melatih refleks waspadamu lewat 4 misi.</p>
+    </div>
+
+    <div class="grid grid-2" id="missionCards"></div>
+
+    <div class="callout amber" style="margin-top:20px">
+      <h3>Aturan main lab</h3>
+      <p>Semua pesan, nomor, link, dan akun di lab ini <b>fiktif untuk latihan</b>. Jangan pernah memasukkan password, PIN, atau kode OTP aslimu di mana pun dalam lab ini — memang tidak ada kolomnya. Kalau di dunia nyata ada yang memintanya, itu tanda bahaya nomor satu.</p>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:20px">
+      <div class="card tactic"><div class="big" style="color:var(--red)">Manusia</div><p>Banyak serangan siber dimulai dari pesan penipuan yang menargetkan manusia, bukan dari membobol sistem.</p></div>
+      <div class="card tactic"><div class="big" style="color:var(--amber)">5 detik</div><p>Yang dibutuhkan penipu: kamu panik dan klik sebelum berpikir. Berhenti sejenak adalah pertahanan terbaik.</p></div>
+      <div class="card tactic"><div class="big" style="color:var(--green)">1 kode OTP</div><p>Cukup satu kode OTP yang kamu berikan, penipu bisa menguras akun dan dompet digitalmu dalam hitungan menit.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ MATERI ============ -->
+  <section class="panel" id="panel-materi">
+    <div class="sec-head">
+      <h2>Materi: kenali ancamannya</h2>
+      <p>Baca dulu sebelum misi, atau jadikan contekan saat simulasi. Perhatikan contoh-contohnya — semuanya mirip kejadian nyata yang menimpa siswa dan guru.</p>
+    </div>
+
+    <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:14px">6 ancaman yang wajib kamu kenal</h3>
+    <div class="grid grid-3" id="threatGrid"></div>
+
+    <h3 style="font-size:1.25rem;font-weight:800;margin:30px 0 6px">Senjata penipu: memainkan emosi</h3>
+    <p style="color:var(--muted);margin-bottom:14px">Social engineering bekerja bukan karena teknologi, tapi karena emosi. Kalau sebuah pesan membuatmu merasakan salah satu ini dengan kuat, berhenti dan curigai.</p>
+    <div class="grid grid-3">
+      <div class="card tactic"><div class="big">⏰ Urgensi</div><p>“5 menit lagi hangus!” — dibuat terburu-buru supaya tidak sempat berpikir dan memeriksa.</p></div>
+      <div class="card tactic"><div class="big">😨 Rasa takut</div><p>“Akunmu akan diblokir / kamu dilaporkan polisi!” — panik membuat orang menurut.</p></div>
+      <div class="card tactic"><div class="big">🎁 Iming-iming</div><p>“Menang Rp10 juta / pulsa gratis!” — hadiah besar tanpa usaha hampir selalu jebakan.</p></div>
+      <div class="card tactic"><div class="big">👔 Otoritas</div><p>Mengaku guru, kepala sekolah, bank, atau polisi supaya kamu sungkan menolak dan bertanya.</p></div>
+      <div class="card tactic"><div class="big">🥺 Rasa kasihan</div><p>“HP saya rusak, tolong transfer dulu…” — cerita sedih untuk melumpuhkan kewaspadaan.</p></div>
+      <div class="card tactic"><div class="big">🤫 Kerahasiaan</div><p>“Jangan bilang siapa-siapa ya.” — penipu takut kamu verifikasi ke orang lain.</p></div>
+    </div>
+
+    <h3 style="font-size:1.25rem;font-weight:800;margin:30px 0 14px">Rumus bertahan: S.T.O.P.</h3>
+    <div class="stop-grid">
+      <div class="stop-step"><div class="letter">S</div><h3>Stop, jangan panik</h3><p>Berhenti. Jangan klik, jangan balas, jangan transfer saat emosi sedang dimainkan. Penipu menang kalau kamu buru-buru.</p></div>
+      <div class="stop-step"><div class="letter">T</div><h3>Teliti pengirim &amp; link</h3><p>Cek nomor/email pengirim, ejaan, dan domain link huruf demi huruf. Domain asli ada di paling kanan sebelum tanda “/”.</p></div>
+      <div class="stop-step"><div class="letter">O</div><h3>Official — jalur resmi</h3><p>Verifikasi lewat jalur lain: telepon nomor lama, tanya langsung ke guru, atau buka aplikasi/situs resmi sendiri — jangan lewat link kiriman.</p></div>
+      <div class="stop-step"><div class="letter">P</div><h3>PIN &amp; OTP itu rahasia</h3><p>Password, PIN, dan kode OTP tidak pernah diminta pihak resmi. Siapa pun yang memintanya — termasuk mengaku guru/bank — adalah penipu.</p></div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:22px">
+      <div class="callout red">
+        <h3>Sudah terlanjur klik / memberi OTP?</h3>
+        <ol class="steps">
+          <li><b>Segera</b> ganti password dari perangkat lain yang aman.</li>
+          <li>Hubungi bank/e-wallet lewat nomor resmi untuk blokir akun.</li>
+          <li>Aktifkan MFA (yang sudah kamu pelajari di lab sebelumnya) di semua akun penting.</li>
+          <li>Lapor ke guru, orang tua, atau wali kelas — jangan malu, kecepatan melapor menyelamatkan akun.</li>
+          <li>Screenshot bukti chat/nomor penipu, jangan dihapus.</li>
+        </ol>
+      </div>
+      <div class="callout green">
+        <h3>Kebiasaan aman setiap hari</h3>
+        <ol class="steps">
+          <li>Password berbeda untuk tiap akun, aktifkan MFA.</li>
+          <li>Jangan install aplikasi dari link chat (file .apk) — hanya dari Play Store/App Store.</li>
+          <li>Flashdisk/USB temuan jangan dicolok — itu teknik <i>baiting</i>.</li>
+          <li>Batasi info pribadi di media sosial: tanggal lahir, nama sekolah, jadwal harian bisa dipakai penipu menyamar.</li>
+          <li>Update aplikasi &amp; sistem operasi secara berkala.</li>
+        </ol>
+      </div>
+    </div>
+
+    <details class="teacher">
+      <summary>Untuk Guru — tujuan &amp; alur pembelajaran</summary>
+      <div class="inner">
+        <p><b>Tujuan:</b> siswa mampu (1) mengidentifikasi ciri phishing/smishing, (2) membedakan domain asli dan palsu, (3) merespons upaya social engineering dengan verifikasi jalur resmi, (4) mengklasifikasikan jenis ancaman digital.</p>
+        <ul>
+          <li><b>Pembuka (±10 mnt):</b> tampilkan contoh chat di Beranda, tanya kelas: “Bagian mana yang mencurigakan?”</li>
+          <li><b>Materi (±15 mnt):</b> bahas 6 ancaman, 6 taktik emosi, dan rumus S.T.O.P.</li>
+          <li><b>Simulasi (±30 mnt):</b> siswa mengerjakan 4 misi berpasangan; Misi 2 cocok dimainkan bersama di layar TV/proyektor.</li>
+          <li><b>Kuis &amp; refleksi (±15 mnt):</b> kuis 10 soal, lalu siswa mengunduh/menyalin laporan untuk dikumpulkan.</li>
+          <li><b>Diskusi penutup:</b> “Pernah menerima pesan seperti ini? Apa yang akan kamu lakukan sekarang?”</li>
+        </ul>
+        <p>Lab ini pasangan dari Lab MFA: MFA melindungi akun, kewaspadaan melindungi manusianya.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ SIMULASI ============ -->
+  <section class="panel" id="panel-simulasi">
+    <div class="sec-head">
+      <h2>Simulasi: 4 misi detektif digital</h2>
+      <p>Selesaikan semua misi untuk mengumpulkan XP. Salah tidak apa-apa — di lab ini kesalahan jadi pelajaran, bukan kerugian.</p>
+    </div>
+    <div class="mission-nav" id="missionNav"></div>
+
+    <!-- Misi 1 -->
+    <div class="mission-pane active" id="pane-m1">
+      <div class="mission-intro">
+        <h3>Misi 1 — Detektif Inbox</h3><span class="pill pill-red" id="m1Score">0 / 12 tanda bahaya</span>
+        <p>Tiga pesan masuk ke HP dan emailmu. Ketuk <b>semua bagian yang mencurigakan</b> (yang bergaris bawah putus-putus). Ada juga bagian yang wajar — ketuk untuk memeriksa, tidak ada hukuman. Setiap tanda bahaya yang ketemu bernilai 5 XP.</p>
+      </div>
+      <p class="progress-line">Tanda bahaya ditemukan: <span id="m1Count">0 dari 12</span></p>
+      <div id="inbox"></div>
+    </div>
+
+    <!-- Misi 2 -->
+    <div class="mission-pane" id="pane-m2">
+      <div class="mission-intro">
+        <h3>Misi 2 — Chat Penipu</h3><span class="pill pill-amber" id="m2Score">Belum mulai</span>
+        <p>Sebuah nomor baru menghubungimu mengaku sebagai guru Informatika. Hadapi percakapannya: pilih responsmu di setiap tahap. Pilihan paling aman bernilai 20 XP.</p>
+      </div>
+      <div class="chat-box" id="chatBox" aria-live="polite"></div>
+      <div class="choices" id="chatChoices"></div>
+      <div class="next-row" id="chatNextRow"><button class="btn btn-navy" id="chatNextBtn">Lanjut</button></div>
+    </div>
+
+    <!-- Misi 3 -->
+    <div class="mission-pane" id="pane-m3">
+      <div class="mission-intro">
+        <h3>Misi 3 — Bedah Link</h3><span class="pill pill-cyan" id="m3Score">Belum mulai</span>
+        <p>Link asli atau palsu? Perhatikan <b>domain</b> — bagian sebelum tanda “/” pertama. Jawaban benar bernilai 10 XP.</p>
+      </div>
+      <div id="linkGame"></div>
+    </div>
+
+    <!-- Misi 4 -->
+    <div class="mission-pane" id="pane-m4">
+      <div class="mission-intro">
+        <h3>Misi 4 — Klasifikasi Ancaman</h3><span class="pill pill-amber" id="m4Score">Belum mulai</span>
+        <p>Baca skenarionya, tentukan jenis ancamannya. Jawaban benar bernilai 10 XP.</p>
+      </div>
+      <div id="classGame"></div>
+    </div>
+  </section>
+
+  <!-- ============ KUIS ============ -->
+  <section class="panel" id="panel-kuis">
+    <div class="sec-head">
+      <h2>Kuis: seberapa waspada kamu?</h2>
+      <p>10 soal, jawaban langsung dinilai dengan pembahasan. Setiap jawaban benar bernilai 10 XP. Target tuntas: minimal 70.</p>
+    </div>
+    <p class="progress-line">Skor kuis: <span id="quizScoreLine">0 / 100</span> &middot; terjawab <span id="quizAnswered">0 dari 10</span></p>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- ============ LAPORAN ============ -->
+  <section class="panel" id="panel-laporan">
+    <div class="sec-head">
+      <h2>Checklist keamanan &amp; laporan</h2>
+      <p>Simpan checklist ini sebagai pengingat, lalu isi refleksi dan unduh laporan hasil lab untuk dikumpulkan ke guru.</p>
+    </div>
+
+    <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:14px">Checklist waspada digital</h3>
+    <div class="grid grid-2">
+      <ul class="check-list">
+        <li><span class="tick">✓</span><div><b>OTP, PIN, password = rahasia mutlak</b><span>Tidak diberikan ke siapa pun, termasuk yang mengaku guru, bank, atau admin.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Cek pengirim sebelum percaya</b><span>Nomor baru mengaku orang dikenal? Verifikasi lewat nomor lama atau tatap muka.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Bedah link sebelum klik</b><span>Baca domain huruf demi huruf; waspadai .xyz, .top, .click dan ejaan mirip.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Emosi kuat = berhenti</b><span>Panik, takut, atau tergiur hadiah adalah sinyal untuk menerapkan S.T.O.P.</span></div></li>
+      </ul>
+      <ul class="check-list">
+        <li><span class="tick">✓</span><div><b>Hanya install dari toko resmi</b><span>Tolak file .apk dari chat, termasuk yang mengaku undangan atau surat tilang.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Aktifkan MFA di akun penting</b><span>Email, media sosial, dan e-wallet wajib lapisan kedua.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Jaga info pribadi di medsos</b><span>Tanggal lahir, alamat, jadwal — bahan bakar penyamaran penipu.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Lapor cepat kalau kena</b><span>Guru/orang tua/bank segera; screenshot bukti, jangan dihapus.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <h3 style="font-size:1.2rem;font-weight:800">Hasil lab kamu</h3>
+      <table class="score-table">
+        <tr><th>Bagian</th><th>Skor</th></tr>
+        <tr><td>Misi 1 — Detektif Inbox</td><td id="repM1">0 / 60 XP</td></tr>
+        <tr><td>Misi 2 — Chat Penipu</td><td id="repM2">0 / 100 XP</td></tr>
+        <tr><td>Misi 3 — Bedah Link</td><td id="repM3">0 / 60 XP</td></tr>
+        <tr><td>Misi 4 — Klasifikasi Ancaman</td><td id="repM4">0 / 80 XP</td></tr>
+        <tr><td>Kuis</td><td id="repQuiz">0 / 100</td></tr>
+        <tr><td><b>Total XP &amp; Level</b></td><td id="repTotal">0 XP — Pemula Waspada</td></tr>
+      </table>
+
+      <label class="f" for="inpNama">Nama lengkap</label>
+      <input type="text" id="inpNama" placeholder="Contoh: Sinta Rahmawati" autocomplete="name">
+      <label class="f" for="inpKelas">Kelas</label>
+      <input type="text" id="inpKelas" placeholder="Contoh: X RPL 2">
+      <label class="f" for="inpRefleksi">Refleksi: pesan penipuan seperti apa yang paling mungkin menipumu, dan apa yang akan kamu lakukan sekarang?</label>
+      <textarea id="inpRefleksi" placeholder="Tulis 2–4 kalimat dengan bahasamu sendiri…"></textarea>
+
+      <div class="btn-row">
+        <button class="btn btn-red" id="btnDownload">Unduh Laporan (.txt)</button>
+        <button class="btn btn-soft" id="btnCopy">Salin Ringkasan untuk WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Lab Maya Keamanan Siber — Ancaman Digital &amp; Social Engineering &middot; Informatika Kelas X SMK<br>Semua pesan, nomor, dan link dalam lab ini fiktif untuk tujuan pembelajaran.</footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- state ---------- */
+  var MAX = { m1:60, m2:100, m3:60, m4:80, quiz:100 };
+  var XP_MAX = MAX.m1+MAX.m2+MAX.m3+MAX.m4+MAX.quiz;
+  var score = { m1:0, m2:0, m3:0, m4:0, quiz:0 };
+  var done  = { m1:false, m2:false, m3:false, m4:false, quiz:false };
+  $("xpMax").textContent = XP_MAX;
+
+  function levelFor(pct){
+    if(pct>=90) return "Guardian Digital";
+    if(pct>=70) return "Detektif Siber";
+    if(pct>=45) return "Penjaga Waspada";
+    if(pct>=20) return "Mata Elang Pemula";
+    return "Pemula Waspada";
+  }
+  function totalXP(){ return score.m1+score.m2+score.m3+score.m4+score.quiz; }
+  function refreshXP(){
+    var t = totalXP(), pct = Math.round(t/XP_MAX*100);
+    $("xpNow").textContent = t;
+    $("xpFill").style.width = pct + "%";
+    $("xpTrack").setAttribute("aria-valuenow", pct);
+    $("levelName").textContent = levelFor(pct);
+    $("repM1").textContent = score.m1 + " / " + MAX.m1 + " XP";
+    $("repM2").textContent = score.m2 + " / " + MAX.m2 + " XP";
+    $("repM3").textContent = score.m3 + " / " + MAX.m3 + " XP";
+    $("repM4").textContent = score.m4 + " / " + MAX.m4 + " XP";
+    $("repQuiz").textContent = score.quiz + " / 100";
+    $("repTotal").textContent = t + " XP — " + levelFor(pct);
+    var simDone = (done.m1&&done.m2&&done.m3&&done.m4) ? "✓" : "";
+    $("tabSimDone").textContent = simDone;
+    $("tabQuizDone").textContent = done.quiz ? "✓" : "";
+    renderMissionCards();
+  }
+  var toastTimer=null;
+  function toast(msg){
+    var el=$("toast"); el.textContent=msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.classList.remove("show");},2600);
+  }
+
+  /* ---------- tabs ---------- */
+  function gotoTab(name){
+    var btns=document.querySelectorAll("nav.tabs button");
+    btns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab")===name); });
+    document.querySelectorAll("section.panel").forEach(function(p){ p.classList.remove("active"); });
+    $("panel-"+name).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.querySelectorAll("nav.tabs button").forEach(function(b){
+    b.addEventListener("click",function(){ gotoTab(b.getAttribute("data-tab")); });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click",function(){ gotoTab(b.getAttribute("data-goto")); });
+  });
+
+  /* ---------- mission cards (beranda) ---------- */
+  var MISSIONS=[
+    {id:"m1",no:"1",cls:"m1",title:"Detektif Inbox",desc:"Tiga pesan mencurigakan masuk. Temukan 12 tanda bahaya yang tersembunyi di dalamnya.",tag:"Phishing & Smishing"},
+    {id:"m2",no:"2",cls:"m2",title:"Chat Penipu",desc:"Nomor baru mengaku gurumu dan mulai meminta macam-macam. Pilih respons paling aman di setiap tahap.",tag:"Social Engineering"},
+    {id:"m3",no:"3",cls:"m3",title:"Bedah Link",desc:"Enam link, sebagian asli sebagian jebakan. Bedah domainnya huruf demi huruf sebelum memutuskan.",tag:"URL Palsu"},
+    {id:"m4",no:"4",cls:"m4",title:"Klasifikasi Ancaman",desc:"Delapan skenario nyata di sekolah dan rumah. Tentukan jenis ancamannya dengan tepat.",tag:"Jenis Ancaman"}
+  ];
+  function renderMissionCards(){
+    var html="";
+    MISSIONS.forEach(function(m){
+      var st = done[m.id] ? '<span class="mission-status done">✓ Selesai — '+score[m.id]+' / '+MAX[m.id]+' XP</span>'
+               : (score[m.id]>0 ? '<span class="mission-status">Berlangsung — '+score[m.id]+' / '+MAX[m.id]+' XP</span>'
+               : '<span class="mission-status">Belum dikerjakan — maks '+MAX[m.id]+' XP</span>');
+      html += '<button class="mission-card" data-mission="'+m.id+'">'
+        + '<span class="mission-top"><span class="mission-no '+m.cls+'">'+m.no+'</span><span class="pill pill-cyan">'+m.tag+'</span></span>'
+        + '<h3>Misi '+m.no+' — '+m.title+'</h3><p>'+m.desc+'</p>'+st+'</button>';
+    });
+    $("missionCards").innerHTML=html;
+    document.querySelectorAll("[data-mission]").forEach(function(c){
+      c.addEventListener("click",function(){ gotoTab("simulasi"); openMission(c.getAttribute("data-mission")); });
+    });
+  }
+
+  /* ---------- mission nav ---------- */
+  function renderMissionNav(){
+    var html="";
+    MISSIONS.forEach(function(m,i){
+      html+='<button data-open="'+m.id+'" class="'+(i===0?"active":"")+'">Misi '+m.no+' · '+m.title+(done[m.id]?" ✓":"")+'</button>';
+    });
+    $("missionNav").innerHTML=html;
+    document.querySelectorAll("[data-open]").forEach(function(b){
+      b.addEventListener("click",function(){ openMission(b.getAttribute("data-open")); });
+    });
+  }
+  function openMission(id){
+    document.querySelectorAll("[data-open]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-open")===id); });
+    document.querySelectorAll(".mission-pane").forEach(function(p){ p.classList.remove("active"); });
+    $("pane-"+id).classList.add("active");
+  }
+
+  /* ---------- materi: threats ---------- */
+  var THREATS=[
+    {t:"Phishing",c:"var(--red)",bg:"var(--red-soft)",d:"Email/situs palsu menyerupai pihak resmi untuk mencuri password dan data. Ciri: pengirim aneh, link mirip, desakan waktu.",e:"Email “admin sekolah” meminta login ulang lewat link <b>login-ujian.xyz</b>."},
+    {t:"Smishing & Vishing",c:"#9333ea",bg:"#f3e8fd",d:"Phishing lewat SMS/WhatsApp (smishing) atau telepon (vishing). Sering mengaku bank, kurir, atau guru dengan nomor baru.",e:"WA hadiah: “Kirim kode OTP untuk klaim <b>Rp10 juta</b>.”"},
+    {t:"Malware",c:"var(--amber)",bg:"var(--amber-soft)",d:"Program jahat (virus, trojan, spyware) yang menyusup lewat lampiran, aplikasi bajakan, atau file .apk dari chat.",e:"File <b>Undangan_Pernikahan.apk</b> dari nomor tak dikenal."},
+    {t:"Ransomware",c:"var(--red)",bg:"var(--red-soft)",d:"Malware yang mengunci/mengenkripsi file lalu meminta tebusan. Sekolah dan rumah sakit sering jadi sasaran.",e:"File tugas berubah ekstensi, muncul pesan “<b>bayar untuk membuka</b>”."},
+    {t:"Pretexting & Baiting",c:"var(--cyan)",bg:"var(--cyan-soft)",d:"Pretexting: mengarang cerita/identitas palsu. Baiting: umpan fisik/digital, misalnya flashdisk berlabel “Soal Ujian” ditinggal di lab.",e:"Flashdisk temuan di parkiran berlabel “<b>Foto Liburan</b>”."},
+    {t:"Tailgating",c:"var(--green)",bg:"var(--green-soft)",d:"Mengikuti orang berwenang masuk area terbatas tanpa izin — misalnya membuntuti guru masuk ruang server/lab.",e:"Orang asing “<b>numpang masuk, ketinggalan kartu</b>” di pintu lab."}
+  ];
+  $("threatGrid").innerHTML = THREATS.map(function(x){
+    return '<div class="card threat"><h3><span class="ico" style="background:'+x.bg+';color:'+x.c+'">'
+      +'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L2.5 20h19L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="currentColor"/></svg></span>'
+      +x.t+'</h3><p>'+x.d+'</p><div class="ex">Contoh: '+x.e+'</div></div>';
+  }).join("");
+
+  /* ================= MISI 1: INBOX ================= */
+  // chip: [teks, apakah tanda bahaya, penjelasan]
+  var INBOX=[
+    {kind:"Email", subj:"PENTING: Akun Ujian Online Anda Akan Diblokir!",
+     from:"Dari: admin@smkn12-surabaya.sch.id.e-ujian.xyz",
+     parts:[
+       {t:"admin@smkn12-surabaya.sch.id.e-ujian.xyz",bad:true,why:"Domain pengirim palsu. Domain aslinya adalah e-ujian.xyz — nama sekolah hanya ditempel di depan untuk mengelabui."},
+       {t:"akun ujianmu akan diblokir dalam 1 jam",bad:true,why:"Ancaman + urgensi: dibuat panik supaya klik tanpa memeriksa."},
+       {t:"bit.ly/verifikasi-akun-ujian",bad:true,why:"Link pendek menyembunyikan tujuan asli. Sekolah resmi memakai domain .sch.id, bukan pemendek link."},
+       {t:"masukkan username dan password lamamu",bad:true,why:"Meminta password lewat link kiriman = pencurian akun. Pihak resmi tidak pernah meminta password."},
+       {t:"Hormat kami, Tim IT Sekolah",bad:false,why:"Salam penutup formal itu wajar — tapi penipu pun bisa menuliskannya. Jangan menilai dari sopannya bahasa."}
+     ],
+     body:'Yth. Siswa, terdeteksi aktivitas mencurigakan. {0} Karena itu {1} jika tidak verifikasi. Segera buka {2} lalu {3} untuk konfirmasi. {4}'},
+    {kind:"WhatsApp", subj:"Chat dari nomor tidak dikenal",
+     from:"Dari: +62 812-3456-7890 (tidak tersimpan di kontak)",
+     parts:[
+       {t:"nomor tidak dikenal mengaku Admin DANA",bad:true,why:"Pihak resmi tidak menghubungi dari nomor pribadi acak. Cek selalu siapa pengirimnya."},
+       {t:"menang hadiah Rp10.000.000",bad:true,why:"Iming-iming hadiah besar tanpa ikut lomba apa pun — umpan klasik."},
+       {t:"dana-hadiah-gratis.click/klaim",bad:true,why:"Domain palsu: dana.id yang asli, bukan dana-hadiah-gratis.click."},
+       {t:"kirim kode OTP yang masuk ke SMS",bad:true,why:"Kode OTP adalah kunci akunmu. Admin asli tidak pernah memintanya — ini tanda bahaya paling fatal."},
+       {t:"Terima kasih sudah menggunakan layanan kami",bad:false,why:"Kalimat penutup sopan bukan bukti keaslian. Penipu meniru gaya bahasa resmi."}
+     ],
+     body:'Halo kak, {0}. Selamat, kakak {1} dari program loyalitas! Klaim di {2} dan {3} untuk verifikasi. {4}.'},
+    {kind:"Email", subj:"Paket Anda Tertahan di Gudang — Segera Konfirmasi",
+     from:"Dari: kurir@pengiriman-cepat.info",
+     parts:[
+       {t:"pengiriman-cepat.info",bad:true,why:"Domain generik .info, bukan domain resmi perusahaan ekspedisi yang kamu pakai."},
+       {t:"bayar biaya gudang Rp15.000 sekarang",bad:true,why:"Meminta pembayaran kecil agar korban lengah — lalu data kartu/e-wallet dicuri di halaman palsu."},
+       {t:"lampiran: Resi_Paket.apk",bad:true,why:"Resi tidak pernah berbentuk .apk. Itu aplikasi jahat (malware) yang bisa membaca SMS & OTP."},
+       {t:"paket dimusnahkan hari ini juga",bad:true,why:"Tekanan waktu lagi: “hari ini juga” supaya kamu tidak sempat cek ke aplikasi resmi."},
+       {t:"Nomor resi: JNE-88291047",bad:false,why:"Nomor resi terlihat meyakinkan, tapi mudah dikarang. Cek resi hanya di aplikasi/situs resmi ekspedisi."}
+     ],
+     body:'Paket Anda tertahan karena alamat tidak lengkap ({4}). Agar tidak {3}, silakan {1} dan buka {2} untuk melihat foto paket. Pengirim: {0}.'}
+  ];
+  var m1Found=0, m1Total=12;
+  function renderInbox(){
+    var html="";
+    INBOX.forEach(function(msg,mi){
+      var body=msg.body;
+      msg.parts.forEach(function(p,pi){
+        body=body.replace("{"+pi+"}", '<button class="flag-chip" data-msg="'+mi+'" data-part="'+pi+'">'+p.t+'</button>');
+      });
+      html+='<article class="msg"><div class="msg-head"><span class="pill '+(msg.kind==="Email"?"pill-cyan":"pill-green")+'">'+msg.kind+'</span>'
+        +'<div class="meta"><div class="subj">'+msg.subj+'</div><div class="from mono">'+msg.from+'</div></div></div>'
+        +'<div class="msg-body"><p>'+body+'</p></div>'
+        +'<div class="found-list" id="found-'+mi+'"><h4>Hasil pemeriksaan pesan ini</h4><ul id="foundList-'+mi+'"></ul></div></article>';
+    });
+    $("inbox").innerHTML=html;
+    document.querySelectorAll(".flag-chip").forEach(function(chip){
+      chip.addEventListener("click",function(){
+        var mi=+chip.getAttribute("data-msg"), pi=+chip.getAttribute("data-part");
+        var part=INBOX[mi].parts[pi];
+        if(chip.classList.contains("found")||chip.classList.contains("safe-clicked")) return;
+        var box=$("found-"+mi), list=$("foundList-"+mi);
+        box.classList.add("show");
+        var li=document.createElement("li");
+        if(part.bad){
+          chip.classList.add("found");
+          m1Found++; score.m1=m1Found*5;
+          li.innerHTML="<b>Tanda bahaya:</b> "+part.why+" <b>(+5 XP)</b>";
+          if(m1Found>=m1Total){ done.m1=true; toast("Misi 1 selesai! Semua 12 tanda bahaya ketemu."); renderMissionNav(); }
+        }else{
+          chip.classList.add("safe-clicked");
+          li.innerHTML="<b>Bukan tanda bahaya utama:</b> "+part.why;
+        }
+        list.appendChild(li);
+        $("m1Count").textContent=m1Found+" dari "+m1Total;
+        $("m1Score").textContent=m1Found+" / "+m1Total+" tanda bahaya · "+score.m1+" XP";
+        refreshXP();
+      });
+    });
+  }
+
+  /* ================= MISI 2: CHAT ================= */
+  var CHAT=[
+    {them:"Halo, ini guru Informatika kalian. HP Bapak rusak, ini nomor baru Bapak. Simpan ya, nanti ada info penting soal ujian praktik.",
+     choices:[
+       {t:"“Siap Pak, sudah saya simpan.” (langsung percaya)",pts:0,kind:"bad",fb:"Terlalu cepat percaya. Mengaku guru dengan “nomor baru” adalah pola penipuan paling umum. Belum ada bukti ini benar gurumu."},
+       {t:"“Maaf Pak, boleh saya konfirmasi dulu lewat nomor lama / besok di sekolah?”",pts:20,kind:"good",fb:"Tepat! Verifikasi lewat jalur lain (rumus O — Official). Guru asli tidak akan keberatan diverifikasi."},
+       {t:"Langsung blokir tanpa membalas apa pun.",pts:10,kind:"mid",fb:"Aman untukmu, tapi kalau ternyata benar gurumu, kamu kehilangan info. Verifikasi dulu lebih bijak daripada langsung blokir."}
+     ]},
+    {them:"Bapak lagi rapat di luar kota, butuh bantuan cepat. Tolong belikan pulsa 100 ribu ke nomor ini, nanti Bapak ganti di sekolah. Urgent ya.",
+     choices:[
+       {t:"Belikan pulsa sekarang, kasihan Bapak lagi rapat.",pts:0,kind:"bad",fb:"Ini inti penipuannya: otoritas + urgensi + rasa kasihan. Guru tidak akan meminta pulsa/transfer ke siswa lewat chat."},
+       {t:"“Maaf Pak, saya harus konfirmasi dulu ke wali kelas / nomor lama Bapak.”",pts:20,kind:"good",fb:"Benar. Permintaan uang/pulsa dari “nomor baru” wajib diverifikasi tatap muka atau lewat nomor resmi."},
+       {t:"“Pulsa 100 ribu kemahalan Pak, 20 ribu saja ya?”",pts:0,kind:"bad",fb:"Menawar tetap berarti mengirim uang ke penipu. Jumlah kecil pun tetap kerugian — dan nomor kamu ditandai sebagai target empuk."}
+     ]},
+    {them:"Ya sudah, kalau begitu tolong isi absensi ujian praktik lewat link ini saja: absensi-smk-login.xyz — login pakai akun sekolahmu biar tercatat hadir.",
+     choices:[
+       {t:"Klik link dan login supaya tercatat hadir.",pts:0,kind:"bad",fb:"Link palsu! Domainnya absensi-smk-login.xyz, bukan .sch.id. Login di sana = password sekolahmu dicuri (phishing)."},
+       {t:"“Saya buka situs resmi sekolah sendiri saja Pak, tidak lewat link.”",pts:20,kind:"good",fb:"Sempurna. Selalu buka layanan resmi dengan mengetik alamatnya sendiri / dari aplikasi resmi, jangan dari link kiriman."},
+       {t:"Klik linknya untuk lihat-lihat dulu, tapi tidak login.",pts:10,kind:"mid",fb:"Tidak login itu bagus, tapi membuka link penipu tetap berisiko (malware/unduhan otomatis). Lebih aman tidak klik sama sekali."}
+     ]},
+    {them:"Terakhir, Bapak butuh kode verifikasi 6 angka yang baru masuk ke SMS kamu, untuk membatalkan absensi ganda. Kirim sekarang ya, sebelum kedaluwarsa.",
+     choices:[
+       {t:"Kirim kodenya, kan cuma untuk absensi.",pts:0,kind:"bad",fb:"FATAL. Itu kode OTP — kunci masuk akunmu. Sekali diberikan, penipu bisa mengambil alih akun/e-wallet dalam hitungan menit."},
+       {t:"“Maaf Pak, kode OTP tidak boleh diberikan ke siapa pun.”",pts:20,kind:"good",fb:"100% benar. Tidak ada guru, bank, atau admin yang berhak meminta OTP. Ini aturan tanpa kecuali (rumus P)."},
+       {t:"“Kodenya 123456 Pak” (kirim kode asal-asalan)",pts:10,kind:"mid",fb:"Kamu tidak membocorkan kode asli, tapi tetap meladeni penipu. Putus percakapan dan laporkan lebih aman."}
+     ]},
+    {them:"Kamu ini susah sekali dibantu. Ya sudah, tapi ingat: jangan cerita ke teman atau guru lain soal chat ini, ini rahasia antara kita.",
+     choices:[
+       {t:"“Siap Pak, saya rahasiakan.”",pts:0,kind:"bad",fb:"Permintaan merahasiakan adalah tanda bahaya terakhir: penipu takut kamu verifikasi dan melapor. Justru harus diceritakan!"},
+       {t:"Screenshot chat ini, laporkan ke wali kelas/guru BK, lalu blokir nomornya.",pts:20,kind:"good",fb:"Tindakan terbaik: bukti diamankan, pihak sekolah tahu (bisa memperingatkan siswa lain), penipu diblokir."},
+       {t:"Diam saja dan hapus chatnya.",pts:10,kind:"mid",fb:"Kamu aman, tapi penipu bebas mengincar temanmu berikutnya. Melapor melindungi satu sekolah."}
+     ]}
+  ];
+  var chatStep=0, chatAwaitNext=false;
+  function chatBubble(who,text,cls){
+    var row=document.createElement("div");
+    row.className="chat-row "+cls;
+    var name = cls==="them" ? '<div class="chat-name">+62 813-xxxx-xxxx · mengaku guru Informatika</div>'
+             : cls==="me" ? '<div class="chat-name">Kamu</div>' : '';
+    row.innerHTML='<div class="chat-b">'+name+text+'</div>';
+    $("chatBox").appendChild(row);
+    $("chatBox").scrollTop=$("chatBox").scrollHeight;
+  }
+  function chatShowStep(){
+    if(chatStep>=CHAT.length){
+      done.m2=true;
+      $("m2Score").textContent="Selesai · "+score.m2+" / 100 XP";
+      chatBubble("sys","<b>Misi 2 selesai — "+score.m2+" dari 100 XP.</b> "
+        +(score.m2>=80?"Refleks waspadamu tajam. Penipu seperti ini tidak akan lolos darimu."
+          :score.m2>=50?"Sudah cukup waspada, tapi ada celah yang bisa dimanfaatkan penipu. Ingat rumus S.T.O.P. ya."
+          :"Hati-hati, pola chat seperti ini sangat mungkin menipumu di dunia nyata. Ulangi materinya, lalu coba lagi di kelas."),
+        score.m2>=50?"sys good":"sys bad");
+      $("chatChoices").innerHTML="";
+      $("chatNextRow").classList.remove("show");
+      renderMissionNav(); refreshXP();
+      return;
+    }
+    var step=CHAT[chatStep];
+    chatBubble("them",step.them,"them");
+    $("m2Score").textContent="Tahap "+(chatStep+1)+" dari "+CHAT.length+" · "+score.m2+" XP";
+    var box=$("chatChoices"); box.innerHTML="";
+    step.choices.forEach(function(c){
+      var b=document.createElement("button");
+      b.className="choice"; b.textContent=c.t;
+      b.addEventListener("click",function(){
+        if(chatAwaitNext) return;
+        chatAwaitNext=true;
+        box.querySelectorAll(".choice").forEach(function(x){ x.disabled=true; });
+        b.classList.add(c.kind==="good"?"picked-good":c.kind==="mid"?"picked-mid":"picked-bad");
+        score.m2+=c.pts;
+        chatBubble("me",c.t,"me");
+        chatBubble("sys",(c.pts===20?"<b>Pilihan paling aman (+20 XP).</b> ":c.pts===10?"<b>Cukup aman (+10 XP).</b> ":"<b>Berbahaya (+0 XP).</b> ")+c.fb,"sys "+c.kind);
+        $("m2Score").textContent="Tahap "+(chatStep+1)+" dari "+CHAT.length+" · "+score.m2+" XP";
+        $("chatNextBtn").textContent = chatStep===CHAT.length-1 ? "Lihat Hasil Misi 2" : "Lanjut ke Chat Berikutnya";
+        $("chatNextRow").classList.add("show");
+        refreshXP();
+      });
+      box.appendChild(b);
+    });
+  }
+  $("chatNextBtn").addEventListener("click",function(){
+    chatAwaitNext=false; chatStep++;
+    $("chatNextRow").classList.remove("show");
+    chatShowStep();
+  });
+
+  /* ================= MISI 3: LINK ================= */
+  var LINKS=[
+    {url:'https://www.<span class="dom">smkn12surabaya.sch.id</span>',plain:"www.smkn12surabaya.sch.id",safe:true,
+     why:"Domain resmi sekolah memakai .sch.id dan nama sekolah ditulis persis. Ini alamat yang benar."},
+    {url:'https://smkn12surabaya.sch.id.<span class="bad-dom">login-ujian.xyz</span>/masuk',plain:"smkn12surabaya.sch.id.login-ujian.xyz/masuk",safe:false,
+     why:"Jebakan subdomain! Domain aslinya adalah login-ujian.xyz — nama sekolah hanya ditempel di depan. Baca domain dari kanan: yang menentukan adalah bagian terakhir sebelum “/”."},
+    {url:'https://<span class="dom">accounts.google.com</span>/signin',plain:"accounts.google.com/signin",safe:true,
+     why:"Subdomain accounts di bawah google.com yang asli. Halaman login Google yang sah."},
+    {url:'https://<span class="bad-dom">g00gle-verify.top</span>/aman',plain:"g00gle-verify.top/aman",safe:false,
+     why:"“g00gle” memakai angka nol menggantikan huruf o, plus domain .top yang sering dipakai penipu. Google asli: google.com."},
+    {url:'https://<span class="dom">dana.id</span>/promo',plain:"dana.id/promo",safe:true,
+     why:"Domain resmi DANA adalah dana.id — singkat dan persis. Promo resmi diumumkan di domain/aplikasi ini."},
+    {url:'https://<span class="bad-dom">dana-hadiah-gratis.click</span>/klaim',plain:"dana-hadiah-gratis.click/klaim",safe:false,
+     why:"Nama brand ditempel kata “hadiah-gratis” dengan domain .click. Ini bukan dana.id — halaman pencuri OTP."}
+  ];
+  var linkIdx=0, linkRight=0;
+  function dotsHTML(total,current,results){
+    var h='<span class="dots">';
+    for(var i=0;i<total;i++){
+      var cls = results[i]===true?"ok":results[i]===false?"no":(i===current?"on":"");
+      h+='<i class="'+cls+'"></i>';
+    }
+    return h+'</span>';
+  }
+  var linkResults=[];
+  function renderLink(){
+    var box=$("linkGame");
+    if(linkIdx>=LINKS.length){
+      done.m3=true;
+      $("m3Score").textContent="Selesai · "+score.m3+" / 60 XP";
+      box.innerHTML='<div class="card finish-box"><p class="pill pill-cyan">Misi 3 selesai</p>'
+        +'<div class="score-big">'+linkRight+' / '+LINKS.length+' benar</div>'
+        +'<p style="color:var(--muted)">'+(linkRight>=5?"Matamu tajam membaca domain. Keterampilan ini menyelamatkan akun.":linkRight>=3?"Lumayan. Ingat: domain asli adalah bagian terakhir sebelum tanda “/”.":"Pelajari lagi cara membaca domain di Materi — ini keterampilan wajib.")+'</p></div>';
+      renderMissionNav(); refreshXP();
+      return;
+    }
+    var L=LINKS[linkIdx];
+    $("m3Score").textContent="Link "+(linkIdx+1)+" dari "+LINKS.length+" · "+score.m3+" XP";
+    box.innerHTML='<div class="round-line"><span>Link '+(linkIdx+1)+' dari '+LINKS.length+'</span>'+dotsHTML(LINKS.length,linkIdx,linkResults)+'</div>'
+      +'<div class="url-card"><div class="lbl">Link yang kamu terima</div><div class="url-big">'+L.url+'</div></div>'
+      +'<div class="vs-row"><button class="btn btn-safe" id="btnSafe">✓ Asli / Aman</button>'
+      +'<button class="btn btn-danger" id="btnFake">✕ Palsu / Bahaya</button></div>'
+      +'<div class="feedback" id="linkFb" aria-live="polite"></div>'
+      +'<div class="next-row" id="linkNextRow"><button class="btn btn-navy" id="linkNext">'
+      +(linkIdx===LINKS.length-1?"Lihat Hasil Misi 3":"Link Berikutnya")+'</button></div>';
+    function answer(saidSafe){
+      var correct = saidSafe===L.safe;
+      linkResults[linkIdx]=correct;
+      if(correct){ score.m3+=10; linkRight++; }
+      $("btnSafe").disabled=true; $("btnFake").disabled=true;
+      var fb=$("linkFb");
+      fb.className="feedback show "+(correct?"good":"bad");
+      fb.innerHTML="<h4>"+(correct?"Benar! +10 XP":(L.safe?"Salah — link ini asli.":"Salah — link ini PALSU!"))+"</h4><p>"+L.why+"</p>";
+      $("linkNextRow").classList.add("show");
+      $("m3Score").textContent="Link "+(linkIdx+1)+" dari "+LINKS.length+" · "+score.m3+" XP";
+      refreshXP();
+    }
+    $("btnSafe").addEventListener("click",function(){answer(true);});
+    $("btnFake").addEventListener("click",function(){answer(false);});
+    $("linkNext").addEventListener("click",function(){ linkIdx++; renderLink(); });
+  }
+
+  /* ================= MISI 4: KLASIFIKASI ================= */
+  var CLASSIFY=[
+    {s:"Email mengaku dari bank meminta kamu login lewat link untuk “verifikasi rekening”, padahal alamatnya bank-aman.xyz.",opts:["Phishing","Ransomware","Tailgating","Baiting"],a:0,
+     why:"Email/situs palsu menyerupai pihak resmi untuk mencuri kredensial = phishing."},
+    {s:"SMS: “Paket Anda tertahan, bayar Rp15.000 di kurir-cepat.info” padahal kamu tidak pesan apa-apa.",opts:["Vishing","Smishing","Malware","Pretexting"],a:1,
+     why:"Phishing lewat SMS/pesan singkat disebut smishing (SMS + phishing)."},
+    {s:"Seseorang menelepon mengaku petugas bank, menyebut sebagian data dirimu, lalu meminta kode OTP untuk “membatalkan transaksi”.",opts:["Baiting","Tailgating","Vishing","Ransomware"],a:2,
+     why:"Penipuan suara lewat telepon = vishing (voice + phishing). Bank tidak pernah meminta OTP."},
+    {s:"Semua file tugas di komputer lab berubah ekstensi dan muncul pesan: “File Anda terkunci, transfer Rp2 juta untuk membukanya.”",opts:["Phishing","Ransomware","Smishing","Pretexting"],a:1,
+     why:"File dikunci/dienkripsi lalu diminta tebusan = ransomware. Solusi: backup rutin, bukan membayar."},
+    {s:"Flashdisk berlabel “SOAL UJIAN + KUNCI JAWABAN” tergeletak di parkiran sekolah. Begitu dicolok, program jahat berjalan sendiri.",opts:["Tailgating","Vishing","Baiting","Phishing"],a:2,
+     why:"Umpan fisik untuk memancing korban menjalankan malware = baiting. Flashdisk temuan jangan dicolok."},
+    {s:"Orang tak dikenal membuntuti guru masuk ruang server sambil berkata “numpang lewat, kartu saya ketinggalan”.",opts:["Pretexting","Tailgating","Smishing","Malware"],a:1,
+     why:"Mengikuti orang berwenang masuk area terbatas tanpa izin = tailgating."},
+    {s:"Seseorang mengarang cerita sebagai teknisi internet yang harus “memeriksa modem” agar diizinkan masuk dan melihat password Wi-Fi.",opts:["Pretexting","Ransomware","Baiting","Vishing"],a:0,
+     why:"Mengarang identitas/cerita palsu untuk mendapatkan akses = pretexting."},
+    {s:"Kamu mengunduh game bajakan; diam-diam program di dalamnya merekam ketikan keyboard termasuk password.",opts:["Phishing","Tailgating","Malware (spyware)","Smishing"],a:2,
+     why:"Program jahat yang menyusup dan memata-matai = malware jenis spyware/keylogger."}
+  ];
+  var clsIdx=0, clsRight=0, clsResults=[];
+  function renderClassify(){
+    var box=$("classGame");
+    if(clsIdx>=CLASSIFY.length){
+      done.m4=true;
+      $("m4Score").textContent="Selesai · "+score.m4+" / 80 XP";
+      box.innerHTML='<div class="card finish-box"><p class="pill pill-amber">Misi 4 selesai</p>'
+        +'<div class="score-big">'+clsRight+' / '+CLASSIFY.length+' benar</div>'
+        +'<p style="color:var(--muted)">'+(clsRight>=7?"Kamu sudah bisa memberi nama pada ancaman — langkah pertama melawannya.":clsRight>=4?"Cukup baik. Tinjau lagi 6 ancaman di Materi untuk yang masih tertukar.":"Tidak apa-apa, baca lagi bagian Materi lalu diskusikan dengan teman sebangkumu.")+'</p></div>';
+      renderMissionNav(); refreshXP();
+      return;
+    }
+    var Q=CLASSIFY[clsIdx];
+    $("m4Score").textContent="Skenario "+(clsIdx+1)+" dari "+CLASSIFY.length+" · "+score.m4+" XP";
+    var opts=Q.opts.map(function(o,i){return '<button class="choice" data-opt="'+i+'">'+o+'</button>';}).join("");
+    box.innerHTML='<div class="round-line"><span>Skenario '+(clsIdx+1)+' dari '+CLASSIFY.length+'</span>'+dotsHTML(CLASSIFY.length,clsIdx,clsResults)+'</div>'
+      +'<div class="scenario-card"><p class="quote">“'+Q.s+'”</p>'
+      +'<p style="color:var(--muted);margin-top:10px">Jenis ancaman apa ini?</p>'
+      +'<div class="choices">'+opts+'</div>'
+      +'<div class="feedback" id="clsFb" aria-live="polite"></div>'
+      +'<div class="next-row" id="clsNextRow"><button class="btn btn-navy" id="clsNext">'
+      +(clsIdx===CLASSIFY.length-1?"Lihat Hasil Misi 4":"Skenario Berikutnya")+'</button></div></div>';
+    box.querySelectorAll("[data-opt]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var pick=+b.getAttribute("data-opt"), correct=pick===Q.a;
+        clsResults[clsIdx]=correct;
+        if(correct){ score.m4+=10; clsRight++; }
+        box.querySelectorAll("[data-opt]").forEach(function(x){
+          x.disabled=true;
+          if(+x.getAttribute("data-opt")===Q.a) x.classList.add("picked-good");
+          else if(x===b) x.classList.add("picked-bad");
+        });
+        var fb=$("clsFb");
+        fb.className="feedback show "+(correct?"good":"bad");
+        fb.innerHTML="<h4>"+(correct?"Benar! +10 XP":"Belum tepat — jawabannya: "+Q.opts[Q.a])+"</h4><p>"+Q.why+"</p>";
+        $("clsNextRow").classList.add("show");
+        $("m4Score").textContent="Skenario "+(clsIdx+1)+" dari "+CLASSIFY.length+" · "+score.m4+" XP";
+        refreshXP();
+      });
+    });
+    $("clsNext").addEventListener("click",function(){ clsIdx++; renderClassify(); });
+  }
+
+  /* ================= KUIS ================= */
+  var QUIZ=[
+    {q:"Apa inti dari social engineering?",
+     opts:["Membobol server dengan program canggih","Memanipulasi manusia agar menyerahkan data/akses","Mempercepat koneksi internet","Mengenkripsi file untuk tebusan"],a:1,
+     why:"Social engineering menyerang psikologi manusia — panik, takut, tergiur — bukan teknologi."},
+    {q:"Pesan mana yang paling mencurigakan?",
+     opts:["Pengumuman libur dari grup kelas resmi","“Menang Rp10 juta! Kirim OTP dalam 5 menit!” dari nomor tak dikenal","Reminder jadwal piket dari wali kelas","Notifikasi nilai dari aplikasi sekolah resmi"],a:1,
+     why:"Hadiah besar + minta OTP + urgensi + nomor tak dikenal: empat tanda bahaya sekaligus."},
+    {q:"Domain asli dari link smkn12surabaya.sch.id.login-ujian.xyz adalah…",
+     opts:["smkn12surabaya.sch.id","sch.id","login-ujian.xyz","Tidak ada domainnya"],a:2,
+     why:"Domain ditentukan bagian terakhir sebelum “/”. Nama sekolah di depan hanya subdomain jebakan."},
+    {q:"Siapa yang boleh meminta kode OTP kamu?",
+     opts:["Guru Informatika","Admin bank","Petugas e-wallet","Tidak ada siapa pun"],a:3,
+     why:"OTP adalah kunci akun. Pihak resmi tidak pernah memintanya, dalam kondisi apa pun."},
+    {q:"Nomor baru mengaku temanmu, HP-nya hilang, minta transfer untuk darurat. Langkah pertama?",
+     opts:["Transfer jumlah kecil dulu","Verifikasi lewat nomor lama / orang yang mengenalnya","Minta foto KTP-nya","Tanya nomor rekeningnya"],a:1,
+     why:"Verifikasi jalur lain dulu (rumus O). Cerita darurat + nomor baru adalah pola penipuan klasik."},
+    {q:"File “Undangan_Pernikahan.apk” dikirim nomor tak dikenal. Tindakan tepat?",
+     opts:["Install untuk melihat isinya","Teruskan ke teman agar ikut melihat","Jangan install, hapus dan blokir pengirimnya","Install tapi matikan internet"],a:2,
+     why:".apk dari chat hampir pasti malware pencuri OTP. Aplikasi hanya dari toko resmi."},
+    {q:"Flashdisk berlabel “Kunci Jawaban Ujian” ditemukan di lab. Ini teknik… dan tindakanmu?",
+     opts:["Phishing — colok untuk memeriksa","Baiting — serahkan ke guru, jangan dicolok","Tailgating — bawa pulang","Vishing — format dulu baru pakai"],a:1,
+     why:"Umpan fisik = baiting. Flashdisk temuan bisa berisi malware yang berjalan otomatis."},
+    {q:"Dalam rumus S.T.O.P., huruf T berarti…",
+     opts:["Transfer dengan cepat","Teliti pengirim dan link","Tanya kode OTP-nya","Tutup mata dan klik"],a:1,
+     why:"S=Stop jangan panik, T=Teliti pengirim & link, O=Official jalur resmi, P=PIN/OTP rahasia."},
+    {q:"Kamu terlanjur memberi OTP ke penipu. Langkah paling mendesak?",
+     opts:["Menunggu dan berharap tidak terjadi apa-apa","Menghapus chat agar tidak ketahuan","Ganti password & hubungi bank/e-wallet untuk blokir akun","Membuat akun baru saja"],a:2,
+     why:"Kecepatan menentukan: ganti password dari perangkat aman dan blokir lewat jalur resmi, lalu lapor guru/orang tua."},
+    {q:"Kenapa penipu berkata “jangan bilang siapa-siapa”?",
+     opts:["Agar kejutan hadiah tidak bocor","Agar korban tidak verifikasi dan melapor","Karena itu prosedur resmi bank","Agar chat tidak penuh"],a:1,
+     why:"Kerahasiaan mengisolasi korban dari verifikasi. Justru ceritakan dan laporkan."}
+  ];
+  var quizAnswered=0;
+  function renderQuiz(){
+    $("quizBox").innerHTML=QUIZ.map(function(item,qi){
+      var opts=item.opts.map(function(o,oi){
+        return '<button class="choice" data-q="'+qi+'" data-o="'+oi+'">'+String.fromCharCode(65+oi)+'. '+o+'</button>';
+      }).join("");
+      return '<div class="q"><h3><span class="qno">Soal '+(qi+1)+'.</span> '+item.q+'</h3>'
+        +'<div class="opts">'+opts+'</div>'
+        +'<div class="explain" id="exp-'+qi+'"></div></div>';
+    }).join("");
+    document.querySelectorAll("[data-q]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var qi=+b.getAttribute("data-q"), oi=+b.getAttribute("data-o");
+        var item=QUIZ[qi], correct=oi===item.a;
+        document.querySelectorAll('[data-q="'+qi+'"]').forEach(function(x){
+          x.disabled=true;
+          if(+x.getAttribute("data-o")===item.a) x.classList.add("picked-good");
+          else if(x===b) x.classList.add("picked-bad");
+        });
+        if(correct) score.quiz+=10;
+        quizAnswered++;
+        var exp=$("exp-"+qi);
+        exp.className="explain show";
+        exp.innerHTML=(correct?"<b>Benar (+10 XP).</b> ":"<b>Belum tepat.</b> ")+item.why;
+        $("quizScoreLine").textContent=score.quiz+" / 100";
+        $("quizAnswered").textContent=quizAnswered+" dari 10";
+        if(quizAnswered>=QUIZ.length){
+          done.quiz=true;
+          toast(score.quiz>=70?"Kuis tuntas! Skor "+score.quiz+" — waspada level bagus.":"Kuis selesai, skor "+score.quiz+". Target tuntas 70 — tinjau pembahasannya ya.");
+          renderMissionNav();
+        }
+        refreshXP();
+      });
+    });
+  }
+
+  /* ================= LAPORAN ================= */
+  function reportText(){
+    var nama=$("inpNama").value.trim()||"(belum diisi)";
+    var kelas=$("inpKelas").value.trim()||"(belum diisi)";
+    var refl=$("inpRefleksi").value.trim()||"(belum diisi)";
+    var t=totalXP(), pct=Math.round(t/XP_MAX*100);
+    return "LAPORAN LAB MAYA KEAMANAN SIBER\n"
+      +"Ancaman Digital & Social Engineering — Kelas X SMK\n"
+      +"========================================\n"
+      +"Nama   : "+nama+"\nKelas  : "+kelas+"\n"
+      +"Tanggal: "+new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})+"\n\n"
+      +"HASIL\n"
+      +"Misi 1 Detektif Inbox       : "+score.m1+" / "+MAX.m1+" XP\n"
+      +"Misi 2 Chat Penipu          : "+score.m2+" / "+MAX.m2+" XP\n"
+      +"Misi 3 Bedah Link           : "+score.m3+" / "+MAX.m3+" XP\n"
+      +"Misi 4 Klasifikasi Ancaman  : "+score.m4+" / "+MAX.m4+" XP\n"
+      +"Kuis                        : "+score.quiz+" / 100\n"
+      +"Total XP                    : "+t+" / "+XP_MAX+" ("+pct+"%)\n"
+      +"Level                       : "+levelFor(pct)+"\n\n"
+      +"REFLEKSI\n"+refl+"\n";
+  }
+  $("btnDownload").addEventListener("click",function(){
+    var nama=($("inpNama").value.trim()||"siswa").replace(/[^\w\- ]+/g,"").replace(/\s+/g,"-");
+    var blob=new Blob([reportText()],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="laporan-lab-ancaman-digital-"+nama+".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    toast("Laporan terunduh. Kumpulkan ke guru ya.");
+  });
+  $("btnCopy").addEventListener("click",function(){
+    var txt=reportText();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast("Ringkasan tersalin — tinggal tempel di WhatsApp."); }
+      catch(e){ toast("Gagal menyalin otomatis, gunakan tombol Unduh Laporan."); }
+      ta.remove();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast("Ringkasan tersalin — tinggal tempel di WhatsApp."); },fallback);
+    }else fallback();
+  });
+
+  /* ---------- init ---------- */
+  renderMissionCards();
+  renderMissionNav();
+  renderInbox();
+  chatShowStep();
+  renderLink();
+  renderClassify();
+  renderQuiz();
+  refreshXP();
+})();
+</script>
+</body>
+</html>
